@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Vikkdigital Store | Link Bio</title>
+
+<!-- Lock zoom -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Inter,system-ui;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden; /* lock scroll */
+}
+
+.bg-video{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:-2;
+  filter:brightness(.4);
+}
+
+.overlay{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(180deg,rgba(10,15,40,.7),rgba(10,15,40,.9));
+  z-index:-1;
+}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.card{
+  width:100%;
+  max-width:420px;
+  background:rgba(255,255,255,.1);
+  backdrop-filter:blur(14px);
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.2);
+  padding:28px 22px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:none}
+}
+
+.avatar{
+  width:100px;
+  height:100px;
+  border-radius:50%;
+  overflow:hidden;
+  margin:0 auto 14px;
+  border:3px solid rgba(255,255,255,.3);
+}
+
+.avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+h1{
+  text-align:center;
+  font-size:1.3rem;
+  color:#fff;
+}
+
+.tag{
+  display:block;
+  text-align:center;
+  font-size:.75rem;
+  margin-top:6px;
+  color:#9fb0ff;
+}
+
+.bio{
+  text-align:center;
+  margin-top:10px;
+  font-size:.9rem;
+  color:#dbe0ff;
+}
+
+.links{
+  margin-top:22px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.link{
+  text-decoration:none;
+  color:#fff;
+  padding:16px 18px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#6c7bff,#22e1ff);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  transition:.3s;
+}
+
+.link:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(0,0,0,.4);
+}
+
+.link span{
+  font-weight:600;
+}
+
+footer{
+  margin-top:18px;
+  text-align:center;
+  font-size:.7rem;
+  color:#aab2ff;
+}
+</style>
+</head>
+
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="bg.mp4" type="video/mp4">
+</video>
+<div class="overlay"></div>
+
+<div class="container">
+  <div class="card">
+    <div class="avatar">
+      <img src="login.jpg" alt="Vikkdigital">
+    </div>
+
+    <h1>Vikkdigital Store</h1>
+    <span class="tag">Link Bio • Coding Skills</span>
+    <p class="bio">Developer Kids in Indonesia</p>
+
+    <div class="links">
+      <a class="link" href="https://vikkdigital069-max.github.io/Vikkdigital-store-/" target="_blank">
+        <span> Toko Jasa</span> →
+      </a>
+
+      <a class="link" href="https://www.tiktok.com/" target="_blank">
+        <span> TikTok</span> →
+      </a>
+
+      <a class="link" href="https://www.instagram.com/" target="_blank">
+        <span> Instagram</span> →
+      </a>
+
+      <a class="link" href="https://github.com/" target="_blank">
+        <span> GitHub</span> →
+      </a>
+    </div>
+
+    <footer>
+      © <span id="year"></span> Vikkdigital
+    </footer>
+  </div>
+</div>
+
+<script>
+/* Auto FULLSCREEN */
+document.addEventListener("click",()=>{
+  if(!document.fullscreenElement){
+    document.documentElement.requestFullscreen().catch(()=>{});
+  }
+},{once:true});
+
+/* year */
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
